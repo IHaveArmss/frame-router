@@ -1,0 +1,32 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "crc",
+    hdrs = ["include/frame_router/crc.hpp"],
+    strip_include_prefix = "include",
+)
+
+cc_library(
+    name = "ring_buffer",
+    hdrs = ["include/frame_router/ring_buffer.hpp"],
+    strip_include_prefix = "include",
+)
+
+cc_library(
+    name = "telecom_protocol",
+    hdrs = ["include/frame_router/telecom_protocol.hpp"],
+    strip_include_prefix = "include",
+    deps = [":crc"],
+)
+
+cc_binary(
+    name = "frame_router_cli",
+    srcs = ["src/main.cpp"],
+    deps = [
+        ":crc",
+        ":ring_buffer",
+        ":telecom_protocol",
+    ],
+)
