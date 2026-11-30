@@ -1,0 +1,12 @@
+# Bazel
+/bazel-*
+
+# Build / Editor / OS
+*.o
+*.a
+*.so
+*.dylib
+compile_commands.json
+.DS_Store
+.vscode/
+.idea/
