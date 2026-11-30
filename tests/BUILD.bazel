@@ -1,0 +1,28 @@
+load("@rules_cc//cc:defs.bzl", "cc_test")
+
+cc_test(
+    name = "crc_test",
+    srcs = ["crc_test.cpp"],
+    deps = [
+        "//:crc",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "ring_buffer_test",
+    srcs = ["ring_buffer_test.cpp"],
+    deps = [
+        "//:ring_buffer",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "telecom_protocol_test",
+    srcs = ["telecom_protocol_test.cpp"],
+    deps = [
+        "//:telecom_protocol",
+        "@googletest//:gtest_main",
+    ],
+)
